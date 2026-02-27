@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Audit System - Achievements</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .user-greeting {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Level Progress Section */
+        .level-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .level-badge {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 48px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            border: 5px solid #fff;
+            position: relative;
+        }
+
+        .level-badge::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #ffd700;
+            top: -8px;
+            left: -8px;
+        }
+
+        .level-info h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .level-title {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .xp-bar-container {
+            max-width: 500px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .xp-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .xp-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .xp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 15px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Streak Section */
+        .streak-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .streak-section h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .streak-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .streak-flame {
+            font-size: 64px;
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .streak-info {
+            text-align: left;
+        }
+
+        .streak-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .streak-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Achievements Grid */
+        .achievements-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .achievements-section h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .achievement-card.unlocked {
+            background: linear-gradient(135deg, #fff5e6, #ffe6cc);
+            border-color: #ffd700;
+        }
+
+        .achievement-card.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .achievement-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .achievement-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .achievement-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .achievement-unlocked-date {
+            font-size: 11px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .achievement-reward {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border-radius: 5px;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Achievements & Progress</h1>
+            <p class="user-greeting" id="userGreeting">Level up your life!</p>
+            <div class="nav-buttons">
+                <a href="goals.html" class="btn btn-secondary">← My Goals</a>
+                <a href="dashboard.html" class="btn btn-primary">📊 Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Level Progress -->
+        <div class="level-section">
+            <div class="level-badge" id="levelBadge">
+                <span id="levelEmoji">🌱</span>
+            </div>
+            <div class="level-info">
+                <h2>Level <span id="currentLevel">1</span></h2>
+                <div class="level-title" id="levelTitle">Beginner</div>
+            </div>
+            <div class="xp-bar-container">
+                <div class="xp-info">
+                    <span id="currentXP">0 XP</span>
+                    <span id="nextLevelXP">/ 100 XP to next level</span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xpFill" style="width: 0%">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="totalXP">0</div>
+                <div class="stat-label">Total XP</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏅</div>
+                <div class="stat-value" id="badgesEarned">0</div>
+                <div class="stat-label">Badges Earned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="goalsCompleted">0</div>
+                <div class="stat-label">Goals Completed</div>
+            </div>
+        </div>
+
+        <!-- Section to keep count of our streak-->
+        <div class="streak-section">
+            <h2>Daily Streak</h2>
+            <div class="streak-display">
+                <div class="streak-flame">🔥</div>
+                <div class="streak-info">
+                    <div class="streak-number" id="streakDays">0</div>
+                    <div class="streak-label">Days in a row!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="achievements-section">
+            <h2>Achievements</h2>
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        // DEFINITION OF AVAILABLE ACHIEVEMENTS
+        
+        const ACHIEVEMENTS = [
+            {
+                id: 'first_goal',
+                name: 'First Step',
+                description: 'Create your first goal',
+                icon: '🎯',
+                requirement: (stats) => stats.totalGoals >= 1,
+                xp: 50
+            },
+            {
+                id: 'goal_getter',
+                name: 'Goal Getter',
+                description: 'Create 5 goals',
+                icon: '📝',
+                requirement: (stats) => stats.totalGoals >= 5,
+                xp: 100
+            },
+            {
+                id: 'ambitious',
+                name: 'Ambitious',
+                description: 'Create 10 goals',
+                icon: '🚀',
+                requirement: (stats) => stats.totalGoals >= 10,
+                xp: 200
+            },
+            {
+                id: 'first_win',
+                name: 'First Victory',
+                description: 'Complete your first goal',
+                icon: '✅',
+                requirement: (stats) => stats.completedGoals >= 1,
+                xp: 100
+            },
+            {
+                id: 'on_fire',
+                name: 'On Fire!',
+                description: 'Complete 5 goals',
+                icon: '🔥',
+                requirement: (stats) => stats.completedGoals >= 5,
+                xp: 250
+            },
+            {
+                id: 'unstoppable',
+                name: 'Unstoppable',
+                description: 'Complete 10 goals',
+                icon: '⚡',
+                requirement: (stats) => stats.completedGoals >= 10,
+                xp: 500
+            },
+            {
+                id: 'well_rounded',
+                name: 'Well Rounded',
+                description: 'Have goals in all 5 categories',
+                icon: '🌟',
+                requirement: (stats) => stats.categoriesUsed >= 5,
+                xp: 300
+            },
+            {
+                id: 'perfectionist',
+                name: 'Perfectionist',
+                description: 'Complete all goals in one category',
+                icon: '💎',
+                requirement: (stats) => stats.categoryCompleted,
+                xp: 400
+            },
+            {
+                id: 'week_warrior',
+                name: 'Week Warrior',
+                description: 'Maintain a 7-day streak',
+                icon: '📅',
+                requirement: (stats) => stats.streak >= 7,
+                xp: 350
+            },
+            {
+                id: 'dedication',
+                name: 'Dedication',
+                description: 'Maintain a 30-day streak',
+                icon: '🏆',
+                requirement: (stats) => stats.streak >= 30,
+                xp: 1000
+            }
+        ];
+
+        
+        // LEVEL SYSTEM. MAY ADD MORE LEVELS IF TIME ALLOWS
+        
+        const LEVELS = [
+            { level: 1, title: 'Beginner', emoji: '🌱', xpRequired: 0 },
+            { level: 2, title: 'Novice', emoji: '🌿', xpRequired: 1000 },
+            { level: 3, title: 'Apprentice', emoji: '🍃', xpRequired: 3000 },
+            { level: 4, title: 'Intermediate', emoji: '🌳', xpRequired: 6000 },
+            { level: 5, title: 'Advanced', emoji: '🦅', xpRequired: 10000 },
+            { level: 6, title: 'Expert', emoji: '💪', xpRequired: 15000 },
+            { level: 7, title: 'Master', emoji: '👑', xpRequired: 22000 },
+            { level: 8, title: 'Champion', emoji: '🏆', xpRequired: 30000 },
+            { level: 9, title: 'Legend', emoji: '⭐', xpRequired: 40000 },
+            { level: 10, title: 'Grandmaster', emoji: '🌟', xpRequired: 55000}
+        ];
+
+        let goals = [];
+        let gamificationData = {
+            totalXP: 0,
+            unlockedAchievements: [],
+            streak: 0,
+            lastActiveDate: null
+        };
+
+        
+        // FUNCTION 1: Load all data
+        
+        function loadData() {
+            // Load profile
+            const savedProfile = localStorage.getItem('lifeAuditProfile');
+            if (savedProfile) {
+                const profile = JSON.parse(savedProfile);
+                document.getElementById('userGreeting').textContent = 
+                    `${profile.name}'s Achievements`;
+            }
+
+            // Load goals
+            const savedGoals = localStorage.getItem('lifeAuditGoals');
+            goals = savedGoals ? JSON.parse(savedGoals) : [];
+
+            // Load gamification data
+            const savedGamification = localStorage.getItem('lifeAuditGamification');
+            if (savedGamification) {
+                gamificationData = JSON.parse(savedGamification);
+            }
+
+            // Update streak
+            updateStreak();
+
+            // Calculate stats and check achievements
+            const stats = calculateStats();
+            checkAchievements(stats);
+
+            // Update display
+            updateLevelDisplay();
+            displayAchievements(stats);
+            updateStats(stats);
+        }
+
+        
+        // FUNCTION 2: Calculate user statistics
+        
+        function calculateStats() {
+            const totalGoals = goals.length;
+            const completedGoals = goals.filter(g => g.completed).length;
+            
+            // Count unique categories used
+            const categoriesUsed = new Set(goals.map(g => g.category)).size;
+            
+            // Check if any category is 100% complete
+            const categories = ['career', 'health', 'finance', 'relationships', 'hobbies'];
+            let categoryCompleted = false;
+            
+            categories.forEach(cat => {
+                const catGoals = goals.filter(g => g.category === cat);
+                if (catGoals.length > 0) {
+                    const catCompleted = catGoals.every(g => g.completed);
+                    if (catCompleted) categoryCompleted = true;
+                }
+            });
+
+            return {
+                totalGoals,
+                completedGoals,
+                categoriesUsed,
+                categoryCompleted,
+                streak: gamificationData.streak
+            };
+        }
+
+        
+        // FUNCTION 3: Check and unlock achievements
+        
+        function checkAchievements(stats) {
+            let newXP = 0;
+
+            ACHIEVEMENTS.forEach(achievement => {
+                // Check if achievement is already unlocked
+                const alreadyUnlocked = gamificationData.unlockedAchievements.some(
+                    a => a.id === achievement.id
+                );
+
+                // If not unlocked and requirement met, unlock achievement
+                if (!alreadyUnlocked && achievement.requirement(stats)) {
+                    gamificationData.unlockedAchievements.push({
+                        id: achievement.id,
+                        unlockedAt: new Date().toISOString()
+                    });
+                    
+                    newXP += achievement.xp;
+                    
+                    // Show notification
+                    showAchievementNotification(achievement);
+                }
+            });
+
+            // Add new XP
+            if (newXP > 0) {
+                gamificationData.totalXP += newXP;
+                saveGamificationData();
+            }
+        }
+
+        
+        // FUNCTION 4: Update streak
+        
+        function updateStreak() {
+            const today = new Date().toDateString();
+            const lastActive = gamificationData.lastActiveDate;
+
+            if (!lastActive) {
+                // First time
+                gamificationData.streak = 1;
+                gamificationData.lastActiveDate = today;
+            } else if (lastActive !== today) {
+                const lastDate = new Date(lastActive);
+                const todayDate = new Date(today);
+                const diffTime = todayDate - lastDate;
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 1) {
+                    // Consecutive day!
+                    gamificationData.streak++;
+                } else if (diffDays > 1) {
+                    // Streak broken
+                    gamificationData.streak = 1;
+                }
+
+                gamificationData.lastActiveDate = today;
+            }
+
+            saveGamificationData();
+        }
+
+        
+        // FUNCTION 5: Calculate current level
+        
+        function getCurrentLevel() {
+            const xp = gamificationData.totalXP;
+            
+            for (let i = LEVELS.length - 1; i >= 0; i--) {
+                if (xp >= LEVELS[i].xpRequired) {
+                    return LEVELS[i];
+                }
+            }
+            
+            return LEVELS[0];
+        }
+
+        
+        // FUNCTION 6: Update level display
+        
+        function updateLevelDisplay() {
+            const currentLevel = getCurrentLevel();
+            const nextLevelIndex = LEVELS.findIndex(l => l.level === currentLevel.level) + 1;
+            const nextLevel = nextLevelIndex < LEVELS.length ? LEVELS[nextLevelIndex] : null;
+
+            document.getElementById('levelEmoji').textContent = currentLevel.emoji;
+            document.getElementById('currentLevel').textContent = currentLevel.level;
+            document.getElementById('levelTitle').textContent = currentLevel.title;
+
+            // XP Progress
+            const currentXP = gamificationData.totalXP;
+            const levelBaseXP = currentLevel.xpRequired;
+            
+            if (nextLevel) {
+                const xpInLevel = currentXP - levelBaseXP;
+                const xpNeeded = nextLevel.xpRequired - levelBaseXP;
+                const percentage = Math.min((xpInLevel / xpNeeded) * 100, 100);
+
+                document.getElementById('currentXP').textContent = `${xpInLevel} XP`;
+                document.getElementById('nextLevelXP').textContent = `/ ${xpNeeded} XP to next level`;
+                document.getElementById('xpFill').style.width = percentage + '%';
+                document.getElementById('xpFill').textContent = Math.round(percentage) + '%';
+            } else {
+                document.getElementById('currentXP').textContent = `${currentXP} XP`;
+                document.getElementById('nextLevelXP').textContent = '/ MAX LEVEL!';
+                document.getElementById('xpFill').style.width = '100%';
+                document.getElementById('xpFill').textContent = 'MAX';
+            }
+        }
+
+        
+        // FUNCTION 7: Display achievements
+        
+        function displayAchievements(stats) {
+            const grid = document.getElementById('achievementsGrid');
+            grid.innerHTML = '';
+
+            ACHIEVEMENTS.forEach(achievement => {
+                const unlocked = gamificationData.unlockedAchievements.find(
+                    a => a.id === achievement.id
+                );
+
+                const card = document.createElement('div');
+                card.className = `achievement-card ${unlocked ? 'unlocked' : 'locked'}`;
+                
+                let content = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-name">${achievement.name}</div>
+                    <div class="achievement-description">${achievement.description}</div>
+                `;
+
+                if (unlocked) {
+                    const date = new Date(unlocked.unlockedAt).toLocaleDateString();
+                    content += `
+                        <div class="achievement-reward">+${achievement.xp} XP</div>
+                        <div class="achievement-unlocked-date">Unlocked ${date}</div>
+                    `;
+                } else {
+                    content += `<div class="achievement-reward">Earn +${achievement.xp} XP</div>`;
+                }
+
+                card.innerHTML = content;
+                grid.appendChild(card);
+            });
+        }
+
+        
+        // FUNCTION 8: Update stats display
+        
+        function updateStats(stats) {
+            document.getElementById('totalXP').textContent = gamificationData.totalXP;
+            document.getElementById('badgesEarned').textContent = 
+                gamificationData.unlockedAchievements.length;
+            document.getElementById('goalsCompleted').textContent = stats.completedGoals;
+            document.getElementById('streakDays').textContent = gamificationData.streak;
+        }
+
+        
+        // FUNCTION 9: Show achievement notification
+        
+        function showAchievementNotification(achievement) {
+            // Simple alert for now (will try to make it fancier if I get a better idea!)
+            alert(`Achievement Unlocked!!!!\n\n${achievement.icon} ${achievement.name}\n${achievement.description}\n\n+${achievement.xp} XP earned!`);
+        }
+
+        
+        // FUNCTION 10: Save gamification data
+        
+        function saveGamificationData() {
+            localStorage.setItem('lifeAuditGamification', JSON.stringify(gamificationData));
+        }
+
+        
+        // INITIALIZE
+        
+        window.addEventListener('load', function() {
+            loadData();
+        });
+    </script>
+</body>
+</html>
