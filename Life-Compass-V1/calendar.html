@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"="width=device-width, initial-scale=1.0">
+    <title>Life Audit System - Calendar View</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .user-greeting {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Calendar Section */
+        .calendar-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .current-month {
+            font-size: 20px;
+            font-weight: 600;
+            color: #667eea;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* Calendar Grid */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            background: #f8f9fa;
+            border-radius: 10px;
+            min-height: 120px;
+            padding: 10px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .calendar-day:hover {
+            background: #f0f1f3;
+            transform: translateY(-2px);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, #fff5e6, #ffe6cc);
+            border: 2px solid #667eea;
+        }
+
+        .day-number {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .calendar-day.today .day-number {
+            color: #667eea;
+        }
+
+        .day-goals {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .calendar-goal {
+            font-size: 11px;
+            padding: 4px 6px;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .calendar-goal:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .calendar-goal.career { background: #3b82f6; }
+        .calendar-goal.health { background: #10b981; }
+        .calendar-goal.finance { background: #f59e0b; }
+        .calendar-goal.relationships { background: #ec4899; }
+        .calendar-goal.hobbies { background: #8b5cf6; }
+
+        .calendar-goal.overdue {
+            background: #ef4444 !important;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Upcoming Goals List */
+        .upcoming-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .upcoming-section h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .upcoming-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .upcoming-goal {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .upcoming-goal.overdue {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .upcoming-goal.due-soon {
+            border-left-color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .upcoming-goal-content {
+            flex: 1;
+        }
+
+        .upcoming-goal-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .upcoming-goal-meta {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .upcoming-goal-status {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .status-overdue {
+            background: #ef4444;
+            color: white;
+        }
+
+        .status-today {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .status-soon {
+            background: #3b82f6;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                gap: 5px;
+            }
+
+            .calendar-day {
+                min-height: 80px;
+                padding: 5px;
+            }
+
+            .calendar-goal {
+                font-size: 10px;
+                padding: 3px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📅 Calendar View</h1>
+            <p class="user-greeting" id="userGreeting">Your goals timeline</p>
+            <div class="nav-buttons">
+                <a href="goals.html" class="btn btn-secondary">← My Goals</a>
+                <a href="dashboard.html" class="btn btn-primary">📊 Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <h2 class="calendar-title">Goal Calendar</h2>
+                <div class="calendar-nav">
+                    <button class="nav-btn" onclick="changeMonth(-1)">← Previous</button>
+                    <div class="current-month" id="currentMonth">Loading...</div>
+                    <button class="nav-btn" onclick="changeMonth(1)">Next →</button>
+                </div>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Day headers -->
+                <div class="calendar-day-header">Sun</div>
+                <div class="calendar-day-header">Mon</div>
+                <div class="calendar-day-header">Tue</div>
+                <div class="calendar-day-header">Wed</div>
+                <div class="calendar-day-header">Thu</div>
+                <div class="calendar-day-header">Fri</div>
+                <div class="calendar-day-header">Sat</div>
+                <!-- Days will be populated by JScript hopeefully, will test later -->
+            </div>
+        </div>
+
+        <!-- Upcoming Goals -->
+        <div class="upcoming-section">
+            <h2>Upcoming Deadlines</h2>
+            <div class="upcoming-list" id="upcomingList">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let goals = [];
+        let currentDate = new Date();
+
+        
+        // FUNCTION: Load goals
+        function loadGoals() {
+            const savedGoals = localStorage.getItem('lifeAuditGoals');
+            goals = savedGoals ? JSON.parse(savedGoals) : [];
+            
+            // This filters only goals with deadlines
+            goals = goals.filter(g => g.deadline);
+        }
+
+    
+        // FUNCTION: Change month
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        // FUNCTION: Render calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update header
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+            
+            const grid = document.getElementById('calendarGrid');
+            
+            // Clear existing days (keep headers)
+            while (grid.children.length > 7) {
+                grid.removeChild(grid.lastChild);
+            }
+            
+            const today = new Date();
+            
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = daysInPrevMonth - i;
+                const dayDiv = createDayElement(day, month - 1, year, true);
+                grid.appendChild(dayDiv);
+            }
+            
+            // Current month days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === today.getDate() && 
+                               month === today.getMonth() && 
+                               year === today.getFullYear();
+                const dayDiv = createDayElement(day, month, year, false, isToday);
+                grid.appendChild(dayDiv);
+            }
+            
+            // Next month days
+            const totalCells = grid.children.length - 7;
+            const remainingCells = 42 - totalCells;
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayDiv = createDayElement(day, month + 1, year, true);
+                grid.appendChild(dayDiv);
+            }
+        }
+
+        // FUNCTION: Create day element
+        function createDayElement(day, month, year, otherMonth = false, isToday = false) {
+            const dayDiv = document.createElement('div');
+            dayDiv.className = `calendar-day ${otherMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}`;
+            
+            const dayDate = new Date(year, month, day);
+            const dateStr = dayDate.toISOString().split('T')[0];
+            
+            // Find goals for this date
+            const dayGoals = goals.filter(g => {
+                if (!g.deadline) return false;
+                const goalDate = g.deadline.split('T')[0];
+                return goalDate === dateStr;
+            });
+            
+            // Check if any goals are overdue
+            const hasOverdue = dayGoals.some(g => {
+                const deadline = new Date(g.deadline);
+                return !g.completed && deadline < new Date();
+            });
+            
+            dayDiv.innerHTML = `
+                <div class="day-number">${day}</div>
+                <div class="day-goals">
+                    ${dayGoals.map(goal => `
+                        <div class="calendar-goal ${goal.category} ${hasOverdue && !goal.completed ? 'overdue' : ''}" 
+                             title="${goal.title}">
+                            ${goal.completed ? '✓ ' : ''}${goal.title}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            return dayDiv;
+        }
+
+        // FUNCTION: Render upcoming goals
+        function renderUpcoming() {
+            const list = document.getElementById('upcomingList');
+            list.innerHTML = '';
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            // Sort goals by deadline
+            const sortedGoals = [...goals]
+                .filter(g => !g.completed)
+                .sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+            
+            if (sortedGoals.length === 0) {
+                list.innerHTML = '<div style="text-align: center; color: #999; padding: 40px;">No upcoming deadlines</div>';
+                return;
+            }
+            
+            sortedGoals.forEach(goal => {
+                const deadline = new Date(goal.deadline);
+                const daysUntil = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+                
+                let statusClass = '';
+                let statusText = '';
+                let itemClass = '';
+                
+                if (daysUntil < 0) {
+                    statusClass = 'status-overdue';
+                    statusText = `Overdue by ${Math.abs(daysUntil)} days`;
+                    itemClass = 'overdue';
+                } else if (daysUntil === 0) {
+                    statusClass = 'status-today';
+                    statusText = 'Due TODAY!';
+                    itemClass = 'due-soon';
+                } else if (daysUntil <= 7) {
+                    statusClass = 'status-soon';
+                    statusText = `Due in ${daysUntil} days`;
+                    itemClass = 'due-soon';
+                } else {
+                    statusClass = 'status-soon';
+                    statusText = deadline.toLocaleDateString();
+                }
+                
+                const item = document.createElement('div');
+                item.className = `upcoming-goal ${itemClass}`;
+                item.innerHTML = `
+                    <div class="upcoming-goal-content">
+                        <div class="upcoming-goal-title">${goal.title}</div>
+                        <div class="upcoming-goal-meta">${getCategoryName(goal.category)}</div>
+                    </div>
+                    <div class="upcoming-goal-status ${statusClass}">${statusText}</div>
+                `;
+                
+                list.appendChild(item);
+            });
+        }
+
+    
+        // Get category name
+        function getCategoryName(category) {
+            const names = {
+                career: '💼 Career',
+                health: '💪 Health',
+                finance: '💰 Finance',
+                relationships: '❤️ Relationships',
+                hobbies: '🎨 Hobbies'
+            };
+            return names[category] || category;
+        }
+
+        
+        // INITIALIZE
+        window.addEventListener('load', function() {
+            loadGoals();
+            renderCalendar();
+            renderUpcoming();
+        });
+    </script>
+</body>
+</html>
